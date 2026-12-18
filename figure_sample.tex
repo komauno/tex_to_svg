@@ -1,0 +1,54 @@
+% 図の SVG 化テスト：TikZ（模式図）＋ pgfplots（グラフ）＋ 日本語ラベル
+\usetikzlibrary{patterns}  % 固定床のハッチング用
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % ---------- 左：降下床（トラップドア）の模式図 ----------
+  \begin{scope}
+    \def\B{1.0}   % 降下床の半幅
+    \def\H{3.0}   % 土被り
+    \def\W{3.0}   % 地盤の半幅（描画範囲）
+    % 地盤
+    \fill[brown!15] (-\W,0) rectangle (\W,\H);
+    \draw[thick] (-\W,\H) -- (\W,\H);
+    \node[above right, inner sep=1pt] at (-\W,\H) {地表面};
+    % 固定床と降下床
+    \fill[pattern=north east lines] (-\W,-0.25) rectangle (-\B,0);
+    \fill[pattern=north east lines] (\B,-0.25) rectangle (\W,0);
+    \draw[thick] (-\W,0) -- (-\B,0) (\B,0) -- (\W,0);
+    \draw[very thick, blue] (-\B,-0.35) -- (\B,-0.35);
+    \draw[->, blue] (0,-0.4) -- (0,-0.8) node[right] {降下};
+    % すべり面と土柱
+    \draw[dashed, red] (-\B,0) -- (-\B,\H) (\B,0) -- (\B,\H);
+    \fill[red!10, opacity=.6] (-\B,0) rectangle (\B,\H);
+    % 寸法
+    \draw[<->] (-\B,1.0) -- node[above, fill=brown!15, inner sep=1pt] {$D$} (\B,1.0);
+    \draw[<->] (\W+0.35,0) -- node[right] {$H$} (\W+0.35,\H);
+    % 薄層の力のつり合い
+    \draw[fill=white] (-\B,1.8) rectangle (\B,2.1);
+    \draw[->] (0,2.55) -- (0,2.1) node[pos=0, above] {$\sigma_v$};
+    \draw[->] (-\B-0.5,1.95) -- (-\B,1.95) node[pos=0, left] {$K_h\sigma_v$};
+    \draw[->] (-\B-0.08,1.8) -- (-\B-0.08,2.1);
+    \node[left] at (-\B-0.08,1.6) {$\tau$};
+    \node[font=\bfseries] at (0,-1.4) {(a) 降下床の模式図};
+  \end{scope}
+
+  % ---------- 右：pgfplots による σv の H/D 依存性 ----------
+  \begin{scope}[xshift=5cm, yshift=-0.4cm]
+    \begin{axis}[
+      width=6.5cm, height=5cm,
+      xlabel={$H/D$}, ylabel={$\sigma_v/(\gamma D)$},
+      xmin=0, xmax=5, ymin=0, ymax=1.6,
+      legend pos=south east, legend style={font=\scriptsize},
+      grid=major, grid style={gray!25},
+      domain=0:5, samples=100,
+    ]
+      % c = 0 として σv/(γD) = {1-exp(-2K tanφ H/D)}/(2K tanφ)
+      \foreach \ang/\col in {20/blue, 30/red, 40/teal}{
+        \edef\tmp{\noexpand\addplot[thick, \col]
+          {(1-exp(-2*tan(\ang)*x))/(2*tan(\ang))};
+          \noexpand\addlegendentry{$\noexpand\phi=\ang^\circ$}}
+        \tmp
+      }
+    \end{axis}
+    \node[font=\bfseries] at (2.4,-1.1) {(b) $K_h=1,\ c=0$};
+  \end{scope}
+\end{tikzpicture}
