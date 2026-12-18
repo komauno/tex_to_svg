@@ -12,7 +12,9 @@ LaTeX（LuaLaTeX）で描いた数式や図を svg ファイルに書き出す�
 ## 必要な環境
 本フォルダ・スクリプト群は macOS での動作を想定しています。
 
-| LaTeX | MacTeX（エンジンは`lualatex`を使用のこと） | `brew install --cask mactex` |
+| 用途 | ツール | 入手方法 |
+|-----|-----|-----|
+| LaTeXによる組版 | MacTeX（エンジンは`lualatex`を使用のこと） | `brew install --cask mactex` |
 | PDF → SVG 変換 | `pdftocairo` | `brew install poppler` |
 
 ## 使用方法
