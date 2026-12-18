@@ -1,6 +1,6 @@
-# tex-figures
+# tex_to_svg
 
-LaTeX（LuaLaTeX）で描いた数式や図を svg ファイルに書き出すための macOS 向けの作業フォルダです。以下の記事を参考に、出力用 tex ファイル `main.tex` と出力を実行するシェル `build.sh` を内包しています。
+LaTeX（LuaLaTeX）で描いた数式や図を svg ファイルに書き出すための macOS 向けの作業フォルダです。以下の記事を参考に、出力用 tex ファイル `main.tex` と出力を実行するシェル `build.sh` を内包したパッケージを作成しました。
 参考: https://zenn.dev/kuroyei/articles/03757ac3ca0afc
 
 ## 構成
